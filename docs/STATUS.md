@@ -165,3 +165,44 @@ All checks passed!
 ### Next step
 
 Review the M1 evidence and begin M2 only when requested.
+
+## M2 quality work
+
+**In progress.** M1 was fast-forwarded into `main` and pushed at `31dc09f`. M2 work is on `m2-detectors`. The corpus count was confirmed as 700 chunks before branching.
+
+### Done
+
+- Added demo fault switches for VEC_FAIL, BM25_FAIL, GRAPH_FAIL, FUSION_DROP, RERANK_DROP, CTX_TRUNC and ORCH_ROUTE.
+- Generated 60 labelled dev traces, including 8 clean traces, using the real retrieval pipeline with an offline lexical embedding proxy and extractive answers. No live model calls were made.
+- Added deterministic channel, empty-stage, context, route, citation and numerical consistency checks. Numerical mismatch is a low-confidence heuristic.
+- Added a schema-validated quality judge with one JSON retry and an `audit_error` failure path. The quality judge uses the v2 prompt and gateway.
+- Ran `python -m evaluator.run --split dev`. The [scorecard](../data/dev/scorecard.json) contains per-code counts and metrics.
+
+### Measured results
+
+| Code | Support | TP | FP | FN | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| VEC_FAIL | 8 | 8 | 0 | 0 | 1.00 | 1.00 |
+| BM25_FAIL | 8 | 8 | 0 | 0 | 1.00 | 1.00 |
+| GRAPH_FAIL | 8 | 8 | 0 | 0 | 1.00 | 1.00 |
+| FUSION_DROP | 7 | 7 | 0 | 0 | 1.00 | 1.00 |
+| RERANK_DROP | 7 | 7 | 0 | 0 | 1.00 | 1.00 |
+| CTX_TRUNC | 7 | 7 | 0 | 0 | 1.00 | 1.00 |
+| ORCH_ROUTE | 7 | 7 | 0 | 0 | 1.00 | 1.00 |
+
+These scores cover conspicuous synthetic switches only. All other codes have zero positive examples and undefined recall. Precision is undefined where there are no predictions. Live judge accuracy and naturally occurring faults remain unmeasured.
+
+### Verification
+
+```text
+pytest -q
+31 passed, 1 warning in 7.86s
+ruff check ..
+All checks passed!
+```
+
+The warning is the existing Starlette/AnyIO deprecation.
+
+### Not done and next step
+
+Prompt-injection detection and security-policy enforcement remain unimplemented. M2's full exit gate is therefore pending. The combined quality judge was tested with fake responses only. Review the quality results and remaining scope before declaring M2 complete. No holdout data was accessed.

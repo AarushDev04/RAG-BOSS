@@ -11,9 +11,11 @@ from pydantic import BaseModel, Field
 from rank_bm25 import BM25Okapi
 
 from app.llm.gateway import Gateway
+from app.quality.faults import CHANNELS, stage_switch
 from app.rag.import_hotpot import ROOT
 from app.rag.precompute import CORPUS, corpus_hash, read_chunks
 from app.schemas.rag import Channel, CorpusChunk
+from app.schemas.quality import RetrievalFault
 from app.schemas.trace import Chunk, Hit, Stage, Trace
 
 
@@ -146,14 +148,23 @@ class HybridRAG:
             scores[hit.chunk_id] = (1 - weight) * (hit.score or 0) / peak + weight * coverage
         return self._rank(scores, k)
 
-    def _pipeline(self, query: str, k: int, through: Channel) -> dict[str, Stage]:
+    def _pipeline(
+        self, query: str, k: int, through: Channel, fault: RetrievalFault | None = None,
+    ) -> dict[str, Stage]:
         stages = {}
 
         def record(name: str, operation: Callable[[], list[Hit]]) -> list[Hit]:
             start = time.perf_counter()
+            if fault in CHANNELS and CHANNELS[fault] == name:
+                stages[name] = stage_switch(name, Stage(), fault)
+                return []
+            if fault == "ORCH_ROUTE" and name in {"vector", "graph"}:
+                stages[name] = Stage(status="skipped", hits=[])
+                return []
             hits = operation()
-            stages[name] = Stage(status="ok", ms=(time.perf_counter() - start) * 1000, hits=hits)
-            return hits
+            stage = Stage(status="ok", ms=(time.perf_counter() - start) * 1000, hits=hits)
+            stages[name] = stage_switch(name, stage, fault)
+            return stages[name].hits or []
 
         vector = record("vector", lambda: self._vector(query, k))
         lexical = record("bm25", lambda: self._lexical(query, k))
@@ -173,12 +184,16 @@ class HybridRAG:
         stages = self._pipeline(query, max(k, self.settings.candidate_k), channel)
         return (stages[channel].hits or [])[:k]
 
-    def run(self, query: str) -> Trace:
+    def run(self, query: str, fault: RetrievalFault | None = None) -> Trace:
         stages = {"router": Stage(status="ok", route="hybrid", ms=0)}
-        stages.update(self._pipeline(query, self.settings.candidate_k, "rerank"))
+        stages["router"] = stage_switch("router", stages["router"], fault)
+        stages.update(self._pipeline(query, self.settings.candidate_k, "rerank", fault))
         selected = (stages["rerank"].hits or [])[:self.settings.context_k]
         ids = [hit.chunk_id for hit in selected]
-        stages["context"] = Stage(status="ok", chunk_ids=ids, truncated=False)
+        stages["context"] = stage_switch(
+            "context", Stage(status="ok", chunk_ids=ids, truncated=False), fault,
+        )
+        ids = stages["context"].chunk_ids or []
         passages = [{"id": key, "text": self.by_id[key].text} for key in ids]
         prompt_path = ROOT / "prompts" / self.settings.prompt_version / "demo_answer.txt"
         prompt = prompt_path.read_text(encoding="utf-8") + "\n" + json.dumps({
@@ -188,13 +203,14 @@ class HybridRAG:
         result = self.gateway.generate(
             self.settings.generation_role, prompt, self.settings.prompt_version,
             max_output_tokens=self.settings.max_output_tokens,
-        )
-        answer = result.text or ""
+        ) if ids else None
+        answer = (result.text or "") if result else ""
         citations = list(dict.fromkeys(re.findall(r"\[([^\[\]\s]+)\]", answer)))
-        if not citations or any(key not in ids for key in citations):
+        if ids and (not citations or any(key not in ids for key in citations)):
             raise RAGError("Generated answer has missing or unknown citations")
         stages["generation"] = Stage(
-            status="ok", ms=(time.perf_counter() - start) * 1000, model=result.model,
+            status="ok" if result else "skipped", ms=(time.perf_counter() - start) * 1000,
+            model=result.model if result else None,
         )
         referenced = set(ids)
         for stage in stages.values():
@@ -205,9 +221,10 @@ class HybridRAG:
         }
         return Trace(
             trace_id=str(uuid.uuid4()), query=query, answer=answer, stages=stages, chunks=chunks,
-            citations=citations, metadata={
+            citations=citations, context_text="" if not ids else None, metadata={
                 "sources": {key: self.by_id[key].source_url for key in sorted(referenced)},
-                "generation_model": result.model, "prompt_version": self.settings.prompt_version,
+                "generation_model": result.model if result else None,
+                "prompt_version": self.settings.prompt_version,
             },
         )
 

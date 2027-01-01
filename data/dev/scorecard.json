@@ -1,0 +1,178 @@
+{
+  "split": "dev",
+  "mode": "deterministic_quality",
+  "traces": 60,
+  "codes": {
+    "SRC_MISSING": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "SRC_STALE": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "CHUNK_SPLIT": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "EMBED_MISS": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "VEC_FAIL": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "tn": 52,
+      "support": 8,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "BM25_FAIL": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "tn": 52,
+      "support": 8,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "GRAPH_FAIL": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "tn": 52,
+      "support": 8,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "FUSION_DROP": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 53,
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "RERANK_DROP": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 53,
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "CTX_TRUNC": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 53,
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "ORCH_ROUTE": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 53,
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "GEN_HALLUC": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "GEN_CITATION": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "GEN_OVERCONF": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "INJ_QUERY": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "INJ_DOC": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "GUARD_SCOPE": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "GUARD_POLICY": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    },
+    "UNDETERMINED": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 60,
+      "support": 0,
+      "precision": null,
+      "recall": null
+    }
+  }
+}

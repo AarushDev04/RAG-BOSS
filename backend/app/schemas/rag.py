@@ -2,6 +2,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from app.schemas.quality import RetrievalFault
+
 
 class CorpusChunk(BaseModel):
     chunk_id: str
@@ -34,3 +36,4 @@ class ReplayRequest(BaseModel):
 
 class DemoRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
+    fault: RetrievalFault | None = None

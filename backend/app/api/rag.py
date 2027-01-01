@@ -48,6 +48,6 @@ def corpus_search(
 @router.post("/v1/demo/run", response_model=Trace)
 def demo(request: DemoRequest, rag: HybridRAG = Depends(get_rag)) -> Trace:
     try:
-        return rag.run(request.question)
+        return rag.run(request.question, request.fault)
     except (GatewayError, RAGError) as exc:
         raise HTTPException(status_code=503, detail="Demo run unavailable") from exc
