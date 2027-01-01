@@ -1,0 +1,50 @@
+[settings]
+timeout_seconds = 30
+retries = 2
+retry_delay_seconds = 1
+token_overhead = 32
+
+[models.judge]
+provider = "gemini"
+model = "gemini-3.5-flash-lite"
+kind = "chat"
+rpm = 15
+tpm = 250000
+rpd = 500
+
+[models.judge_fallback]
+provider = "gemini"
+model = "gemini-3.1-flash-lite"
+kind = "chat"
+rpm = 15
+tpm = 250000
+rpd = 500
+
+[models.diagnosis]
+provider = "groq"
+model = "openai/gpt-oss-120b"
+kind = "chat"
+rpm = 10
+tpm = 8000
+rpd = 100
+tpd = 200000
+
+[models.embedding]
+provider = "gemini"
+model = "gemini-embedding-2"
+kind = "embedding"
+rpm = 100
+tpm = 30000
+rpd = 1000
+
+[models.local_chat]
+provider = "ollama"
+model = ""
+kind = "chat"
+rpm = 60
+tpm = 60000
+rpd = 1000
+
+[fallbacks]
+judge = ["judge_fallback"]
+diagnosis = ["judge"]
