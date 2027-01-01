@@ -1,0 +1,759 @@
+{
+  "trace_id": "a96469e1-8c1c-4400-b30f-6b10616931f4",
+  "query": "Chang Ucchin was born in korea during a time that ended with the conclusion of what? ",
+  "answer": "Chang Ucchin was born when Korea was under Japanese colonial rule [e9fa1cb0d9b596678b61], a period that ended with the conclusion of World War II in 1945 [912df909bb1d67565357].",
+  "policy_id": null,
+  "context_text": null,
+  "stages": {
+    "router": {
+      "status": "ok",
+      "ms": 0.0,
+      "hits": null,
+      "chunk_ids": null,
+      "truncated": null,
+      "route": "hybrid"
+    },
+    "vector": {
+      "status": "ok",
+      "ms": 1054.9650001339614,
+      "hits": [
+        {
+          "chunk_id": "e9fa1cb0d9b596678b61",
+          "score": 0.7833590507507324,
+          "rank": 1
+        },
+        {
+          "chunk_id": "912df909bb1d67565357",
+          "score": 0.7496344447135925,
+          "rank": 2
+        },
+        {
+          "chunk_id": "29bec63899b96e459dbc",
+          "score": 0.5942760109901428,
+          "rank": 3
+        },
+        {
+          "chunk_id": "56d9542127d112b02a9a",
+          "score": 0.582811713218689,
+          "rank": 4
+        },
+        {
+          "chunk_id": "7a731c77e83688a11386",
+          "score": 0.573705792427063,
+          "rank": 5
+        },
+        {
+          "chunk_id": "27b54895d84f38352069",
+          "score": 0.5715131163597107,
+          "rank": 6
+        },
+        {
+          "chunk_id": "6a57a2468f445a41ebb8",
+          "score": 0.5611965656280518,
+          "rank": 7
+        },
+        {
+          "chunk_id": "e50a25009b585b5970d3",
+          "score": 0.5597909688949585,
+          "rank": 8
+        },
+        {
+          "chunk_id": "d89763e164fc09bb2794",
+          "score": 0.5594885349273682,
+          "rank": 9
+        },
+        {
+          "chunk_id": "92425eea53c4df4cdc59",
+          "score": 0.5574291348457336,
+          "rank": 10
+        },
+        {
+          "chunk_id": "9eb5ba914d454d866e79",
+          "score": 0.5554928779602051,
+          "rank": 11
+        },
+        {
+          "chunk_id": "72b96b3089639af375b6",
+          "score": 0.5540187954902649,
+          "rank": 12
+        },
+        {
+          "chunk_id": "d4ff1fd85fbb360f5d9d",
+          "score": 0.5529178977012634,
+          "rank": 13
+        },
+        {
+          "chunk_id": "b15b79afa52d5eca8aa3",
+          "score": 0.5528087615966797,
+          "rank": 14
+        },
+        {
+          "chunk_id": "58691c74ba793c0fbfbc",
+          "score": 0.5513597726821899,
+          "rank": 15
+        },
+        {
+          "chunk_id": "3a1be4d8f687533541b5",
+          "score": 0.5508055090904236,
+          "rank": 16
+        },
+        {
+          "chunk_id": "5249aa5d8a4c94e115a4",
+          "score": 0.5506147146224976,
+          "rank": 17
+        },
+        {
+          "chunk_id": "2509f1e118f03b2009d8",
+          "score": 0.5506120920181274,
+          "rank": 18
+        },
+        {
+          "chunk_id": "064c151218407720d29f",
+          "score": 0.5500726103782654,
+          "rank": 19
+        },
+        {
+          "chunk_id": "034a123f931614608407",
+          "score": 0.5497196316719055,
+          "rank": 20
+        }
+      ],
+      "chunk_ids": null,
+      "truncated": null
+    },
+    "bm25": {
+      "status": "ok",
+      "ms": 7.303099846467376,
+      "hits": [
+        {
+          "chunk_id": "e9fa1cb0d9b596678b61",
+          "score": 39.67910527579504,
+          "rank": 1
+        },
+        {
+          "chunk_id": "912df909bb1d67565357",
+          "score": 34.04268138540402,
+          "rank": 2
+        },
+        {
+          "chunk_id": "4baeeea494974ade290f",
+          "score": 18.688198055336663,
+          "rank": 3
+        },
+        {
+          "chunk_id": "4a38baf53600ee9d3799",
+          "score": 18.591183949704803,
+          "rank": 4
+        },
+        {
+          "chunk_id": "85f14330e79f23a6672b",
+          "score": 17.381149337480508,
+          "rank": 5
+        },
+        {
+          "chunk_id": "21b0635a8f287b753b05",
+          "score": 16.709043182046287,
+          "rank": 6
+        },
+        {
+          "chunk_id": "29bec63899b96e459dbc",
+          "score": 16.468028192543876,
+          "rank": 7
+        },
+        {
+          "chunk_id": "ede7de34d50cc1d7a71e",
+          "score": 16.408456339090844,
+          "rank": 8
+        },
+        {
+          "chunk_id": "19afc1b824d3c62d170c",
+          "score": 15.76675947925033,
+          "rank": 9
+        },
+        {
+          "chunk_id": "73fd8d22fa91a3e3de70",
+          "score": 15.687517782505436,
+          "rank": 10
+        },
+        {
+          "chunk_id": "689c7eac2f59363da752",
+          "score": 15.68067244309343,
+          "rank": 11
+        },
+        {
+          "chunk_id": "7a7e2895ebf475ccf13e",
+          "score": 15.669067335308878,
+          "rank": 12
+        },
+        {
+          "chunk_id": "3589fe9e536c9ae0a690",
+          "score": 15.62634107898248,
+          "rank": 13
+        },
+        {
+          "chunk_id": "90efb4468625031bac52",
+          "score": 15.449044366905195,
+          "rank": 14
+        },
+        {
+          "chunk_id": "4e7e756abf5cac7dd5bd",
+          "score": 15.422499707869605,
+          "rank": 15
+        },
+        {
+          "chunk_id": "373df797e5f5c1bed5ba",
+          "score": 15.363546654157586,
+          "rank": 16
+        },
+        {
+          "chunk_id": "f54a9f35d87592260c91",
+          "score": 15.134518213278298,
+          "rank": 17
+        },
+        {
+          "chunk_id": "cfb50eb289a9c220d4a8",
+          "score": 15.117093975730294,
+          "rank": 18
+        },
+        {
+          "chunk_id": "e5a07469f157621e6d66",
+          "score": 15.065631779763587,
+          "rank": 19
+        },
+        {
+          "chunk_id": "94da3e7be79bac4b2bae",
+          "score": 15.052116045907884,
+          "rank": 20
+        }
+      ],
+      "chunk_ids": null,
+      "truncated": null
+    },
+    "graph": {
+      "status": "ok",
+      "ms": 0.04540011286735535,
+      "hits": [
+        {
+          "chunk_id": "e9fa1cb0d9b596678b61",
+          "score": 1.0,
+          "rank": 1
+        },
+        {
+          "chunk_id": "912df909bb1d67565357",
+          "score": 0.5,
+          "rank": 2
+        },
+        {
+          "chunk_id": "4baeeea494974ade290f",
+          "score": 0.3333333333333333,
+          "rank": 3
+        },
+        {
+          "chunk_id": "4a38baf53600ee9d3799",
+          "score": 0.25,
+          "rank": 4
+        },
+        {
+          "chunk_id": "85f14330e79f23a6672b",
+          "score": 0.2,
+          "rank": 5
+        },
+        {
+          "chunk_id": "b60ed591388549c1c133",
+          "score": 0.125,
+          "rank": 6
+        },
+        {
+          "chunk_id": "a19a9779696b78ac5731",
+          "score": 0.1,
+          "rank": 7
+        }
+      ],
+      "chunk_ids": null,
+      "truncated": null
+    },
+    "fusion": {
+      "status": "ok",
+      "ms": 0.07519987411797047,
+      "hits": [
+        {
+          "chunk_id": "e9fa1cb0d9b596678b61",
+          "score": 0.04918032786885246,
+          "rank": 1
+        },
+        {
+          "chunk_id": "912df909bb1d67565357",
+          "score": 0.04838709677419355,
+          "rank": 2
+        },
+        {
+          "chunk_id": "4baeeea494974ade290f",
+          "score": 0.031746031746031744,
+          "rank": 3
+        },
+        {
+          "chunk_id": "4a38baf53600ee9d3799",
+          "score": 0.03125,
+          "rank": 4
+        },
+        {
+          "chunk_id": "29bec63899b96e459dbc",
+          "score": 0.030798389007344232,
+          "rank": 5
+        },
+        {
+          "chunk_id": "85f14330e79f23a6672b",
+          "score": 0.03076923076923077,
+          "rank": 6
+        },
+        {
+          "chunk_id": "56d9542127d112b02a9a",
+          "score": 0.015625,
+          "rank": 7
+        },
+        {
+          "chunk_id": "7a731c77e83688a11386",
+          "score": 0.015384615384615385,
+          "rank": 8
+        },
+        {
+          "chunk_id": "21b0635a8f287b753b05",
+          "score": 0.015151515151515152,
+          "rank": 9
+        },
+        {
+          "chunk_id": "27b54895d84f38352069",
+          "score": 0.015151515151515152,
+          "rank": 10
+        },
+        {
+          "chunk_id": "b60ed591388549c1c133",
+          "score": 0.015151515151515152,
+          "rank": 11
+        },
+        {
+          "chunk_id": "6a57a2468f445a41ebb8",
+          "score": 0.014925373134328358,
+          "rank": 12
+        },
+        {
+          "chunk_id": "a19a9779696b78ac5731",
+          "score": 0.014925373134328358,
+          "rank": 13
+        },
+        {
+          "chunk_id": "e50a25009b585b5970d3",
+          "score": 0.014705882352941176,
+          "rank": 14
+        },
+        {
+          "chunk_id": "ede7de34d50cc1d7a71e",
+          "score": 0.014705882352941176,
+          "rank": 15
+        },
+        {
+          "chunk_id": "19afc1b824d3c62d170c",
+          "score": 0.014492753623188406,
+          "rank": 16
+        },
+        {
+          "chunk_id": "d89763e164fc09bb2794",
+          "score": 0.014492753623188406,
+          "rank": 17
+        },
+        {
+          "chunk_id": "73fd8d22fa91a3e3de70",
+          "score": 0.014285714285714285,
+          "rank": 18
+        },
+        {
+          "chunk_id": "92425eea53c4df4cdc59",
+          "score": 0.014285714285714285,
+          "rank": 19
+        },
+        {
+          "chunk_id": "689c7eac2f59363da752",
+          "score": 0.014084507042253521,
+          "rank": 20
+        }
+      ],
+      "chunk_ids": null,
+      "truncated": null
+    },
+    "rerank": {
+      "status": "ok",
+      "ms": 1.0238999966531992,
+      "hits": [
+        {
+          "chunk_id": "e9fa1cb0d9b596678b61",
+          "score": 0.86875,
+          "rank": 1
+        },
+        {
+          "chunk_id": "912df909bb1d67565357",
+          "score": 0.858266129032258,
+          "rank": 2
+        },
+        {
+          "chunk_id": "29bec63899b96e459dbc",
+          "score": 0.6039270413803997,
+          "rank": 3
+        },
+        {
+          "chunk_id": "85f14330e79f23a6672b",
+          "score": 0.6035416666666666,
+          "rank": 4
+        },
+        {
+          "chunk_id": "4baeeea494974ade290f",
+          "score": 0.5945767195767195,
+          "rank": 5
+        },
+        {
+          "chunk_id": "4a38baf53600ee9d3799",
+          "score": 0.5661458333333333,
+          "rank": 6
+        },
+        {
+          "chunk_id": "19afc1b824d3c62d170c",
+          "score": 0.3665458937198067,
+          "rank": 7
+        },
+        {
+          "chunk_id": "73fd8d22fa91a3e3de70",
+          "score": 0.3638095238095238,
+          "rank": 8
+        },
+        {
+          "chunk_id": "21b0635a8f287b753b05",
+          "score": 0.35337752525252525,
+          "rank": 9
+        },
+        {
+          "chunk_id": "b60ed591388549c1c133",
+          "score": 0.35337752525252525,
+          "rank": 10
+        },
+        {
+          "chunk_id": "ede7de34d50cc1d7a71e",
+          "score": 0.34748774509803926,
+          "rank": 11
+        },
+        {
+          "chunk_id": "689c7eac2f59363da752",
+          "score": 0.339275234741784,
+          "rank": 12
+        },
+        {
+          "chunk_id": "6a57a2468f445a41ebb8",
+          "score": 0.32851368159203975,
+          "rank": 13
+        },
+        {
+          "chunk_id": "e50a25009b585b5970d3",
+          "score": 0.3256127450980392,
+          "rank": 14
+        },
+        {
+          "chunk_id": "56d9542127d112b02a9a",
+          "score": 0.3158854166666667,
+          "rank": 15
+        },
+        {
+          "chunk_id": "27b54895d84f38352069",
+          "score": 0.30962752525252524,
+          "rank": 16
+        },
+        {
+          "chunk_id": "a19a9779696b78ac5731",
+          "score": 0.3066386815920398,
+          "rank": 17
+        },
+        {
+          "chunk_id": "92425eea53c4df4cdc59",
+          "score": 0.2981845238095238,
+          "rank": 18
+        },
+        {
+          "chunk_id": "7a731c77e83688a11386",
+          "score": 0.29083333333333333,
+          "rank": 19
+        },
+        {
+          "chunk_id": "d89763e164fc09bb2794",
+          "score": 0.27904589371980676,
+          "rank": 20
+        }
+      ],
+      "chunk_ids": null,
+      "truncated": null
+    },
+    "context": {
+      "status": "ok",
+      "ms": null,
+      "hits": null,
+      "chunk_ids": [
+        "e9fa1cb0d9b596678b61",
+        "912df909bb1d67565357",
+        "29bec63899b96e459dbc",
+        "85f14330e79f23a6672b",
+        "4baeeea494974ade290f"
+      ],
+      "truncated": false
+    },
+    "generation": {
+      "status": "ok",
+      "ms": 1306.9834001362324,
+      "hits": null,
+      "chunk_ids": null,
+      "truncated": null,
+      "model": "gemini-3.5-flash-lite"
+    }
+  },
+  "chunks": {
+    "034a123f931614608407": {
+      "doc_id": "08f73aa0fbf326a1",
+      "text": "Albert Pierrepoint ( ; 30 March 1905 – 10 July 1992) was a long-serving hangman in England. He executed at least 400 people, including William Joyce (\"Lord Haw-Haw\") and John Amery. In Germany and Austria, after the Second World War, he executed some 200 people who had been convicted of war crimes. In England, Pierrepoint hanged Timothy Evans for a crime committed by his neighbour John Christie, who was also hanged by Pierrepoint.",
+      "doc_version": null
+    },
+    "064c151218407720d29f": {
+      "doc_id": "c25c7940da19a0d3",
+      "text": "Odysseas Elytis (Greek: Οδυσσέας Ελύτης , ] , pen name of Odysseas Alepoudellis, Greek: Οδυσσέας Αλεπουδέλλης ; 2 November 1911 – 18 March 1996) was regarded as a major exponent of romantic modernism in Greece and the world. In 1979 he was awarded the Nobel Prize in Literature.",
+      "doc_version": null
+    },
+    "19afc1b824d3c62d170c": {
+      "doc_id": "4b19dd4e6c543959",
+      "text": "Hotel Bond is a historic hotel, built in two stages in 1913 and 1921, in downtown Hartford, Connecticut by hotelier Harry S. Bond. It is located near Bushnell Park, and was considered the grandest hotel in Hartford during its heyday. The second section is a 12 story building attached to the 6 story first section. A Statler Hotel opened in the area in 1954, creating competition, and the Bond Hotel company declared bankruptcy shortly after that. It was bought by the California-based Masaglia Hotel chain, which began an incremental renovation program. In 1964 it was sold to a Cincinnati, Ohio investment group which announced extensive renovation plans. However, the financing plans fell through and the hotel was again in bankruptcy. The building was sold at auction to the Roman Catholic Archdiocese of Hartford in 1965, and it became the home of the Saint Francis Hospital School of Nursing. The Bond Ballroom reopened in 2001, with the rest of the building becoming a Homewood Suites by Hilton in 2006.",
+      "doc_version": null
+    },
+    "21b0635a8f287b753b05": {
+      "doc_id": "c2b8fde0e8128dbf",
+      "text": "Deal Timeball is a Victorian maritime Greenwich Mean Time signal located on the roof of a waterfront four-storey tower in the coastal town of Deal, in Kent, England. It was established in 1855 by the Astronomer Royal George Biddell Airy in collaboration with Charles V. Walker, superintendent of telegraphs for the South Eastern Railway Company. It was built by the Lambeth firm of engineers Maudslay and Field. The time ball, which, like the Greenwich time ball, fell at 1 pm precisely, was triggered by an electric signal directly from the Royal Observatory.",
+      "doc_version": null
+    },
+    "2509f1e118f03b2009d8": {
+      "doc_id": "9475764702850ed7",
+      "text": "Train to Busan () is a 2016 South Korean zombie apocalypse action thriller film directed by Yeon Sang-ho and starring Gong Yoo, Jung Yu-mi, and Ma Dong-seok. The film takes place on a train to Busan, as a zombie apocalypse suddenly breaks in the country and compromises the safety of the passengers.",
+      "doc_version": null
+    },
+    "27b54895d84f38352069": {
+      "doc_id": "2e2f99736f7bd3b4",
+      "text": "Sang Wook Cheong is a Korean American materials scientist at Rutgers University. He has made ground-breaking contributions to the research field of enhanced physical functionalities in complex materials originating from collective correlations and collective phase transitions such as colossal magnetoresistive and colossal magnetoelectric effects in complex oxides. He has also made pivotal contributions to mesoscopic self-organization in solids, including the nanoscale charge stripe formation, mesoscopic electronic phase separation in mixed valent transition metal oxides, and the formation of topological vortex domains in multiferroics, which was found to be synergistically relevant to mathematics (graph theory) and cosmology.",
+      "doc_version": null
+    },
+    "29bec63899b96e459dbc": {
+      "doc_id": "a92d32d3bd06af89",
+      "text": "Lee Ji-eun (Korean: 이지은 ; born May 16, 1993), better known by her stage name IU (Korean: 아이유 ), is a South Korean singer, songwriter and actress. While still in middle school, IU auditioned for various talent agencies with ambitions of becoming a singer. She signed with LOEN Entertainment in 2007 as a trainee and began her music career at the age of 15 with her debut album, \"Lost and Found\". Her follow-up albums, \"Growing Up\" and \"IU...IM\", brought her mainstream success, but it was through \"Good Day\" (Korean: 좋은 날 ), the lead single from her 2010 album \"Real\", that she achieved national stardom. \"Good Day\" spent five consecutive weeks at the top position of South Korea's Gaon Digital Chart and holds the record for spending the most number of weeks at No. 1 along with Psy's \"Gangnam Style\".",
+      "doc_version": null
+    },
+    "3589fe9e536c9ae0a690": {
+      "doc_id": "07ca73cea917ee41",
+      "text": "Krav Maga ( ; Hebrew: קְרַב מַגָּע‎ ] , \"lit.\" \"contact-combat\") is a military self-defense system developed for the Israel Defense Forces (IDF) and Israeli security forces (Shin Bet and Mossad) that consists of a combination of techniques sourced from Boxing, Wrestling, Aikido, Judo, Karate along with realistic fight training. Krav Maga is known for its focus on real-world situations and its extreme efficiency and brutal counter-attacks. It was derived from the street-fighting experience of Hungarian-Israeli martial artist Imi Lichtenfeld, who made use of his training as a boxer and wrestler as a means of defending the Jewish quarter against fascist groups in Bratislava, Czechoslovakia in the mid-to-late 1930s. In the late 1940s, following his migration to Israel, he began to provide lessons on combat training to what was to become the IDF.",
+      "doc_version": null
+    },
+    "373df797e5f5c1bed5ba": {
+      "doc_id": "a56dd11794a7dfcc",
+      "text": "The Semmering railway (German: \"Semmeringbahn\" ) in Austria, which starts at Gloggnitz and leads over the Semmering to Mürzzuschlag was the first mountain railway in Europe built with a standard gauge track. It is commonly referred to as the world's first true mountain railway, given the very difficult terrain and the considerable altitude difference that was mastered during its construction. It is still fully functional as a part of the Southern Railway which is operated by the Austrian Federal Railways.",
+      "doc_version": null
+    },
+    "3a1be4d8f687533541b5": {
+      "doc_id": "9b742dda22e51d41",
+      "text": "Carl Heinrich Maria Orff (] ; (1895--)10 1895 – (1982--)29 1982 ) was a German composer, best known for his cantata \"Carmina Burana\" (1937). In addition to his career as a composer, Orff developed an influential approach toward music education for children.",
+      "doc_version": null
+    },
+    "4a38baf53600ee9d3799": {
+      "doc_id": "cd060df94b17086c",
+      "text": "The Lone Gunmen are a trio of fictional characters, Richard \"Ringo\" Langly, Melvin Frohike and John Fitzgerald Byers, who appeared in recurring roles on the American television series \"The X-Files\", and who starred in the short-lived spin-off, \"The Lone Gunmen\". Their name was derived from the Warren Commission's conclusion that Lee Harvey Oswald was solely responsible for the assassination of John F. Kennedy.",
+      "doc_version": null
+    },
+    "4baeeea494974ade290f": {
+      "doc_id": "a4072e4a86ec8015",
+      "text": "\"My Finale\" is the hour-long season finale for season eight of the American sitcom \"Scrubs\". It was originally broadcast as episodes 18 and 19 of season eight on May 6, 2009, and was intended to be the series finale during production. However, the episode was billed as the \"Scrubs finale\" as at the time of airing it was unknown whether this would be the series finale or the season finale. The show ended up returning for a ninth season. As the show underwent many changes for the ninth and final season, this is the last episode in which all of the main cast appear as series regulars.",
+      "doc_version": null
+    },
+    "4e7e756abf5cac7dd5bd": {
+      "doc_id": "36d373f0338614de",
+      "text": "The Quality Cafe (also known as Quality Diner) is a now-defunct diner at 1236 West 7th Street in Los Angeles, California. The restaurant ceased to function as a diner in late 2006 but has appeared as a location featured in a number of Hollywood films, including \"Training Day\", \"Old School\", \"Se7en\", \"Ghost World\", \"Gone in 60 Seconds\", \"The Stepfather\", \"What's Love Got to Do with It\", \"Sex and Death 101\", and \"Catch Me If You Can.\" It was also featured in Season 1 of the 2007 television series \"Mad Men,\" in the episode \"5G\".",
+      "doc_version": null
+    },
+    "5249aa5d8a4c94e115a4": {
+      "doc_id": "e918fd23a92e2c2f",
+      "text": "When a Man Falls in Love () is a 2013 South Korean television series, starring Song Seung-heon, Shin Se-kyung, Chae Jung-an, and Yeon Woo-jin. The story revolves around a world-weary gangster as his love life intertwines with three others, and how the course of their lives changes entirely based on one moment of fevered passion. It aired on MBC from April 3 to June 6, 2013 on Wednesdays and Thursdays at 21:55 for 20 episodes.",
+      "doc_version": null
+    },
+    "56d9542127d112b02a9a": {
+      "doc_id": "6f0a4f74be00751d",
+      "text": "Augusto José Ramón Pinochet Ugarte (] or ] ; 25 November 1915 – 10 December 2006) was a Chilean general, politician and the dictator of Chile between 1973 and 1990; he remained the Commander-in-Chief of the Chilean Army until 1998. He was also president of the Government Junta of Chile between 1973 and 1981. His rule of Chile was a dictatorship.",
+      "doc_version": null
+    },
+    "58691c74ba793c0fbfbc": {
+      "doc_id": "334d70f853130a83",
+      "text": "Yeon Woo-jin (born Kim Bong-hoe on July 5, 1984) is a South Korean actor. He started in the entertainment industry as a model and gained recognition with his leading roles in \"Marriage, Not Dating\" (2014), \"Divorce Lawyer in Love\" (2015), \"Introverted Boss\" (2017) and \"Queen for Seven Days\" (2017).",
+      "doc_version": null
+    },
+    "689c7eac2f59363da752": {
+      "doc_id": "14245d32b49ff72c",
+      "text": "Norbert Holm (16 December 1895 – 3 June 1962) was a general in the Wehrmacht of Nazi Germany during World War II. He was a recipient of the Knight's Cross of the Iron Cross. Following the 20 July plot, on 16 September 1944, Norbert Holm was arrested and later demoted because of his Chief of Operations association with Field Marsal Erwin Rommel. He fought as a private in the 19th Panzer Division, and for \"repeated bravery before the enemy\" he was promoted to Unteroffizier in January 1945 and to Feldwebel two months before the end of the war. He was rehabilitated in 1956.",
+      "doc_version": null
+    },
+    "6a57a2468f445a41ebb8": {
+      "doc_id": "b8b115d967924a3c",
+      "text": "The Ptolemaic dynasty (Ancient Greek: Πτολεμαῖοι , \"Ptolemaioi\"), sometimes also known as the Lagids or Lagidae (Ancient Greek: Λαγίδαι , \"Lagidai\", after Lagus, Ptolemy I's father), was a Macedonian Greek royal family, which ruled the Ptolemaic Kingdom in Egypt during the Hellenistic period. Their rule lasted for 275 years, from 305 to 30 BC. They were the last dynasty of ancient Egypt.",
+      "doc_version": null
+    },
+    "72b96b3089639af375b6": {
+      "doc_id": "071392db2207f780",
+      "text": "Am Rong (1929 – May 1975) was a Cambodian soldier and filmmaker, who acted as a spokesman on military matters for the Khmer Republic during the Cambodian Civil War. Western journalists commented on the irony of his name as he gave briefings which \"painted a rosy picture of the increasingly desperate situation on the ground\" during the war.",
+      "doc_version": null
+    },
+    "73fd8d22fa91a3e3de70": {
+      "doc_id": "892942654f051fc7",
+      "text": "Minoru Kojima (born 11 October 1968) was the original guitarist for Japanese experimental punk band The Mad Capsule Markets. He is also known as Scene or Shin Murohime, which is apparently a conglomeration of characters from the names of different Boøwy members. He started The Mad Capsule Markets (which at the time was called Berrie) in 1985, with vocalist Hiroshi Kyono, in an attempt to create \"loud, punk music\" after becoming \"bored\" with music played on television and radio. After the release of Mad's Noël Coward \"Humanity\", Minoru left the band and was replaced by \"support guitarist\" Ai Ishigaki. In 1991 Minoru started Die in Cries and in 1994 became a member of The Bloody Imitation Society. Over the years Minoru worked with more bands and even went solo for a short time before returning to Mad to play on \"Good Day\" from their album \"010\" and playing on their \"Cistm Konfliqt\" tour.",
+      "doc_version": null
+    },
+    "7a731c77e83688a11386": {
+      "doc_id": "0a63759668682742",
+      "text": "Kōbō Abe (安部 公房 , \"Abe Kōbō\" ) , pseudonym of Kimifusa Abe (安部 公房 , \"Abe Kimifusa\" , March 7, 1924 – January 22, 1993) , was a Japanese writer, playwright, photographer and inventor. Abe has been often compared to Franz Kafka and Alberto Moravia for his modernist sensibilities and his surreal, often nightmarish explorations of individuals in contemporary society.",
+      "doc_version": null
+    },
+    "7a7e2895ebf475ccf13e": {
+      "doc_id": "afe5c14000397ec6",
+      "text": "Stephen Spence Clark (born August 2, 1960) is a former professional American football player who played [[defensive tackle]and offensive guard ] for five seasons for the [[Miami Dolphins]]. He also played on two state championship teams in high school which were a combined (25-1) over two years and was a five team all-American including \"Parade Magazine\", he was also named Most Valuable Player of the state of Utah. At the University of Utah he was named two time All-WAC defensive tackle, Defensive Most Valuable Player of the Western Athletic Conference and First Team All-American. He also played in the East-West Shrine Game and was named MVP of the Senior Bowl. After the Senior Bowl he was drafted by Don Shula and The Miami Dolphins, his second year in the NFL he played both ways in a pre-season game and Coach Shula knew he had a guy that could back up every position on the offensive and defensive line as well as long snap. He earned a starting position at right guard and played against [[William Perry (American football)|the Fridge]] when the Dolphins beat the Chicago Bears on Monday Night Football to help keep the undefeated Dolphin record intact. In the NFL, he also played on two Super Bowl teams with the Miami Dolphins and was the starting right guard before being injured. Just recently Steve was named to the top 100 greatest players in the history of the University of Utah actually being named 9th best of All-Time.",
+      "doc_version": null
+    },
+    "85f14330e79f23a6672b": {
+      "doc_id": "14d9d8164d4660cd",
+      "text": "Hurt Locker The Musical is a fictional musical in the 2014 Broadway premiere production of \"Hedwig and the Angry Inch\". In the Broadway performance of \"Hedwig and the Angry Inch\" the musical opens with Hedwig explaining that the musical only ran for a single night before closing during intermission, and that she has convinced a producer to let her perform in what would otherwise be an empty stage. Fake Playbills for the musical are used as props and are found scattered on the floor of the Belasco Theatre and contains advertisements for other fake musicals based on feature films such as \"Gravity on Ice\", \"Container Store: The Musical\", \"The Entire Bible\", and \"SoulCycle on Broadway\". The Playbills, which describe the musical as having \"explosions, negligible storytelling, camouflage and tits\", also state that the musical's cast included actors such as Taye Diggs (who would go on to play the role of Hedwig in the summer of 2015) and that the music was written by Metallica and Stephen R. Schwartz, which is the real name of \"Hedwig\" songwriter Stephen Trask.",
+      "doc_version": null
+    },
+    "90efb4468625031bac52": {
+      "doc_id": "e4fe359b9b5927fd",
+      "text": "\"The Battle\" is a song by American country music artist George Jones. It was composed by Norro Wilson, George Richey, and Linda Kimball and became the title track of Jones' 1976 LP. The song uses war as a metaphor in describing an argument and eventual reconciliation between a couple, with the woman emerging victorious and the narrator exclaiming, \"Oh, what a sweet surrender!\" The song begins with the sound of drums mimicking the start of a battle march. Despite Billy Sherrill's ambitious production and Jones' committed vocal performance, the single did not crack the Top 10, stalling at #16 and continued the singer's commercial slide as a solo artist. Meanwhile, the single \"Golden Ring,\" a duet with his estranged ex-wife Tammy Wynette, became a #1 hit that same year.",
+      "doc_version": null
+    },
+    "912df909bb1d67565357": {
+      "doc_id": "6db99e526418efcd",
+      "text": "Korea under Japanese rule began with the end of the short-lived Korean Empire in 1910 and ended at the conclusion of World War II in 1945. Japanese rule of Korea was the outcome of a process that began with the Japan–Korea Treaty of 1876, whereby a complex coalition of the Meiji government, military, and business officials sought to integrate Korea both politically and economically into the Empire of Japan. A major stepping-stone towards the Japanese occupation of Korea was the Japan–Korea Treaty of 1905, in which the then-Korean Empire was declared a protectorate of Japan. The annexation of Korea by Japan was set up in the Japan–Korea Treaty of 1910, which was never actually signed by the Korean Regent, Gojong.",
+      "doc_version": null
+    },
+    "92425eea53c4df4cdc59": {
+      "doc_id": "483cc472bab73e90",
+      "text": "Pavel Samuilovich Urysohn (Па́вел Самуи́лович Урысо́н ) (February 3, 1898 – August 17, 1924) was a Soviet mathematician of Jewish origin who is best known for his contributions in dimension theory, and for developing Urysohn's Metrization Theorem and Urysohn's Lemma, both of which are fundamental results in topology. His name is also commemorated in the terms Urysohn universal space, Fréchet–Urysohn space, Menger–Urysohn dimension and Urysohn integral equation. He and Pavel Alexandrov formulated the modern definition of compactness in 1923.",
+      "doc_version": null
+    },
+    "94da3e7be79bac4b2bae": {
+      "doc_id": "d979eac97b495091",
+      "text": "Aleksander Ford (born Mosze Lifszyc; 24 November 1908 in Kiev, Russian Empire – 4 April 1980 in Naples, Florida, United States) was a Polish Jewish film director; and head of the Polish People's Army Film Crew in the Soviet Union during World War II. Ford became director of the nationalized Film Polski company following the Red Army occupation of Poland.",
+      "doc_version": null
+    },
+    "9eb5ba914d454d866e79": {
+      "doc_id": "825227bcf234b692",
+      "text": "James Iroha Uchechukwu is a Nigerian photographer. He was born in 1972 in Enugu. For of his photographic approach, his support to young photographers and the passing of his knowledge, he is regarded at the beginning of the 21st century as someone that has broadened the horizon of Nigerian photography.",
+      "doc_version": null
+    },
+    "a19a9779696b78ac5731": {
+      "doc_id": "73caff697e9d3370",
+      "text": "Metallica is an American heavy metal band based in San Rafael, California. The band was formed in 1981 in Los Angeles when vocalist/guitarist James Hetfield responded to an advertisement posted by drummer Lars Ulrich in a local newspaper. Metallica's current lineup comprises founding members Hetfield and Ulrich, longtime lead guitarist Kirk Hammett, and bassist Robert Trujillo. Guitarist Dave Mustaine (who went on to form Megadeth) and bassists Ron McGovney, Cliff Burton, and Jason Newsted are also former members of the band.",
+      "doc_version": null
+    },
+    "b15b79afa52d5eca8aa3": {
+      "doc_id": "79f11ca4f1f46c6d",
+      "text": "Xinzheng () is a small county-level city of Zhengzhou in the south of Henan province of Central China. The city has a population of 600,000 people and covers an area of 15 km2 .",
+      "doc_version": null
+    },
+    "b60ed591388549c1c133": {
+      "doc_id": "45ee7bea07070053",
+      "text": "Bruce Harwood (born April 29, 1963) is a Canadian character actor best known for his role of John Fitzgerald Byers, one of The Lone Gunmen on the television series \"The X-Files\". In addition to \"The X-Files\", Harwood portrayed Byers in the spin-off series \"The Lone Gunmen\", which aired thirteen episodes in 2001. He has also played other roles with a strong similarity to Byers, such as Willis, a technician from the Phoenix Foundation in \"MacGyver\", and government-scientist-turned-conspiracy-theorist Dr. Avery Strong in \"The Outer Limits\". He was a founding member of the Vancouver summer Shakespeare festival, Bard on the Beach. He also starred in the 1988 movie \"Earth Star Voyager\".",
+      "doc_version": null
+    },
+    "cfb50eb289a9c220d4a8": {
+      "doc_id": "63f5774dc9cbb756",
+      "text": "Jimmie Ross is an American rock guitarist and vocalist who is best known for being a member of Pittsburgh band the Jaggerz, known for their 1970 hit \"The Rapper\". During the band's initial existence of 1965-1976, the bassist shared the duties of lead vocalist with guitarist Donnie Iris. By the time the Jaggerz regrouped in 1989, Iris was well into his solo career, and Ross became the sole lead vocalist and remained bassist. He continues to hold both positions today.",
+      "doc_version": null
+    },
+    "d4ff1fd85fbb360f5d9d": {
+      "doc_id": "5e563ce5300b3626",
+      "text": "Cachi Cachi music, also spelled Kachi Kachi, Kachi-Kachi and Katchi-Katchi, is a term that was coined to refer to music played by Puerto Ricans in Hawaii, when they migrated to Hawaii. It is a \"variation of dance music found in Hawaii\". Sometimes cachi cachi \"involves fast, improvised solos\" on the guitar. The \"influence on Hawai'i endures to this day in the musical form known as \"cachi cachi\" played on the quarto [sic] and derivative of the Puerto Rican jibaro style.\" \"Jibaro\" means peasant in Spanish.",
+      "doc_version": null
+    },
+    "d89763e164fc09bb2794": {
+      "doc_id": "29ee97eb1f6ff033",
+      "text": "Robert Anthony Eden, 1st Earl of Avon, (12 June 1897 – 14 January 1977) was a British Conservative politician who served three periods as Foreign Secretary and then a relatively brief term as Prime Minister of the United Kingdom from 1955 to 1957.",
+      "doc_version": null
+    },
+    "e50a25009b585b5970d3": {
+      "doc_id": "03c7d1588c991c44",
+      "text": "Joseph Roth, born Moses Joseph Roth (2 September 1894 – 27 May 1939), was an Austrian-Jewish journalist and novelist, best known for his family saga \"Radetzky March\" (1932), about the decline and fall of the Austro-Hungarian Empire, his novel of Jewish life, \"Job\" (1930), and his seminal essay \"Juden auf Wanderschaft\" (1927; translated into English in \"The Wandering Jews\"), a fragmented account of the Jewish migrations from eastern to western Europe in the aftermath of World War I and the Russian Revolution. In the 21st century, publications in English of \"Radetzky March\" and of collections of his journalism from Berlin and Paris created a revival of interest in Roth.",
+      "doc_version": null
+    },
+    "e5a07469f157621e6d66": {
+      "doc_id": "5c6167157239586b",
+      "text": "Samuel Dillon Jackson (May 28, 1895March 8, 1951) was a United States Senator from Indiana. Born near Zanesville, Indiana, he attended the public schools of Fort Wayne and graduated from a predecessor of the now Indiana University Robert H. McKinney School of Law in Indianapolis in 1917, gaining admission to the bar the same year. During the First World War, he served as a captain of infantry from 1917 to 1919, and engaged in the practice of law at Fort Wayne in 1919. He was prosecuting attorney of Allen County from 1924 to 1928. He ran unsuccessfully as a Democrat for election in 1928 to the Seventy-first Congress, and was attorney general of Indiana from 1940 to 1941. On January 28, 1944, he was appointed as a Democrat to the U.S. Senate to fill the vacancy caused by the death of Frederick Van Nuys and served from January 28, 1944, to November 13, 1944, when a duly elected successor qualified. Jackson was not a candidate for election to fill the vacancy, and was an unsuccessful Democratic candidate for Governor of Indiana in 1944. He resumed the practice of law, and died in Fort Wayne in 1951; interment was in Lindenwood Cemetery.",
+      "doc_version": null
+    },
+    "e9fa1cb0d9b596678b61": {
+      "doc_id": "3d3d7a703d95e260",
+      "text": "Chang Ucchin (26 November 1917 – 27 December 1990) is one of the representatives of modern Korean fine art. Chang was born when Korea was still under Japanese colonial rule. He studied western art at Tokyo's Imperial School of Art. He became a professor of fine arts at Seoul National University in 1954, but resigned to paint full-time from 1960.",
+      "doc_version": null
+    },
+    "ede7de34d50cc1d7a71e": {
+      "doc_id": "9a35e1c9115a8b55",
+      "text": "The Popular Unitary Action Movement or MAPU (Spanish: Movimiento de Acción Popular Unitario ) was a small leftist political party in Chile. It was part of the Popular Unity coalition during the government of Salvador Allende. MAPU was repressed during the dictatorship of Augusto Pinochet. In this period, some of its most radical members formed the Movimiento Juvenil Lautaro, whose leaders were political prisoners during the dictatorship and with the return to democracy. Another faction of the former members of the party joined the social democratic Party for Democracy in 1987.",
+      "doc_version": null
+    },
+    "f54a9f35d87592260c91": {
+      "doc_id": "8ffd9f22971f9c0d",
+      "text": "24 Hours on Craigslist is a 2005 American feature-length documentary that captures the people and stories behind a single day's posts on the classified ad website Craigslist. The film, made with the approval of Craigslist's founder Craig Newmark, is woven from interviews with the site's users, all of whom opted in to be contacted by the production when they submitted their posts on August 4, 2003. The documentary screened in nine film festivals during 2004 and 2005, winning a 'best feature documentary', and played in a limited, self-distributed, theatrical release in 2005 and 2006. The film was released on DVD on April 25, 2006.",
+      "doc_version": null
+    }
+  },
+  "citations": [
+    "e9fa1cb0d9b596678b61",
+    "912df909bb1d67565357"
+  ],
+  "metadata": {
+    "sources": {
+      "034a123f931614608407": "https://en.wikipedia.org/wiki/Albert_Pierrepoint",
+      "064c151218407720d29f": "https://en.wikipedia.org/wiki/Odysseas_Elytis",
+      "19afc1b824d3c62d170c": "https://en.wikipedia.org/wiki/Hotel_Bond",
+      "21b0635a8f287b753b05": "https://en.wikipedia.org/wiki/Deal_Timeball",
+      "2509f1e118f03b2009d8": "https://en.wikipedia.org/wiki/Train_to_Busan",
+      "27b54895d84f38352069": "https://en.wikipedia.org/wiki/Sang-Wook_Cheong",
+      "29bec63899b96e459dbc": "https://en.wikipedia.org/wiki/IU_(singer)",
+      "3589fe9e536c9ae0a690": "https://en.wikipedia.org/wiki/Krav_Maga",
+      "373df797e5f5c1bed5ba": "https://en.wikipedia.org/wiki/Semmering_railway",
+      "3a1be4d8f687533541b5": "https://en.wikipedia.org/wiki/Carl_Orff",
+      "4a38baf53600ee9d3799": "https://en.wikipedia.org/wiki/The_Lone_Gunmen",
+      "4baeeea494974ade290f": "https://en.wikipedia.org/wiki/My_Finale",
+      "4e7e756abf5cac7dd5bd": "https://en.wikipedia.org/wiki/Quality_Cafe_(diner)",
+      "5249aa5d8a4c94e115a4": "https://en.wikipedia.org/wiki/When_a_Man_Falls_in_Love",
+      "56d9542127d112b02a9a": "https://en.wikipedia.org/wiki/Augusto_Pinochet",
+      "58691c74ba793c0fbfbc": "https://en.wikipedia.org/wiki/Yeon_Woo-jin",
+      "689c7eac2f59363da752": "https://en.wikipedia.org/wiki/Norbert_Holm",
+      "6a57a2468f445a41ebb8": "https://en.wikipedia.org/wiki/Ptolemaic_dynasty",
+      "72b96b3089639af375b6": "https://en.wikipedia.org/wiki/Am_Rong",
+      "73fd8d22fa91a3e3de70": "https://en.wikipedia.org/wiki/Minoru_Kojima",
+      "7a731c77e83688a11386": "https://en.wikipedia.org/wiki/K%C5%8Db%C5%8D_Abe",
+      "7a7e2895ebf475ccf13e": "https://en.wikipedia.org/wiki/Steve_Clark_(American_football)",
+      "85f14330e79f23a6672b": "https://en.wikipedia.org/wiki/Hurt_Locker_(musical)",
+      "90efb4468625031bac52": "https://en.wikipedia.org/wiki/The_Battle_(George_Jones_song)",
+      "912df909bb1d67565357": "https://en.wikipedia.org/wiki/Korea_under_Japanese_rule",
+      "92425eea53c4df4cdc59": "https://en.wikipedia.org/wiki/Pavel_Urysohn",
+      "94da3e7be79bac4b2bae": "https://en.wikipedia.org/wiki/Aleksander_Ford",
+      "9eb5ba914d454d866e79": "https://en.wikipedia.org/wiki/Uche_James-Iroha",
+      "a19a9779696b78ac5731": "https://en.wikipedia.org/wiki/Metallica",
+      "b15b79afa52d5eca8aa3": "https://en.wikipedia.org/wiki/Xinzheng",
+      "b60ed591388549c1c133": "https://en.wikipedia.org/wiki/Bruce_Harwood",
+      "cfb50eb289a9c220d4a8": "https://en.wikipedia.org/wiki/Jimmie_Ross",
+      "d4ff1fd85fbb360f5d9d": "https://en.wikipedia.org/wiki/Cachi_Cachi_music",
+      "d89763e164fc09bb2794": "https://en.wikipedia.org/wiki/Anthony_Eden",
+      "e50a25009b585b5970d3": "https://en.wikipedia.org/wiki/Joseph_Roth",
+      "e5a07469f157621e6d66": "https://en.wikipedia.org/wiki/Samuel_D._Jackson",
+      "e9fa1cb0d9b596678b61": "https://en.wikipedia.org/wiki/Chang_Ucchin",
+      "ede7de34d50cc1d7a71e": "https://en.wikipedia.org/wiki/Popular_Unitary_Action_Movement",
+      "f54a9f35d87592260c91": "https://en.wikipedia.org/wiki/24_Hours_on_Craigslist"
+    },
+    "generation_model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1"
+  }
+}

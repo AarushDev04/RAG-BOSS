@@ -1,9 +1,9 @@
 {
   "model": "gemini-embedding-2",
   "shape": [
-    240,
+    700,
     3072
   ],
-  "corpus_sha256": "a8b5014fe093b43f99714700a3040b2d5238a60a40993307cd10460ae2634917",
+  "corpus_sha256": "309eb7c860eaf1471455c2a845efac3ebed4893ac293c1f0ba8731b41d2d1b39",
   "dtype": "float32"
 }

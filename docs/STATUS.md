@@ -120,3 +120,48 @@ The warning is the existing Starlette/AnyIO deprecation. Dependencies are pinned
 - Render memory and concurrent load are unmeasured. The local result does not establish a hosted peak.
 - The demo and replay endpoints require the corpus and prompt files shipped alongside `backend`. Verify those assets are included in the deployment.
 - No M2 detector work has started.
+
+## M1 corpus expansion and exit gate
+
+**Passed locally.** The M1 exit gate requires a full trace from a real question. [The live trace](m1-live-trace.json) contains router, vector, BM25, graph, fusion, rerank, context and generation stages, with two valid citations. It used one query embedding and one generation call, with retries and fallback disabled.
+
+### Done
+
+- Expanded the HotpotQA distractor training corpus to 700 distinct paragraphs and 700 chunks. The 231 included questions retain all supporting-title chunks.
+- Reused the original 240 vectors and embedded 460 new inputs through the gateway. The checkpoint allowed the run to resume at 608 vectors. All 240 original vectors were verified identical afterward.
+- Raised the precompute limit to 10,000 chunks and added atomic checkpoints, input/model validation and token-budget-aware batching.
+- Verified all supporting chunk IDs exist and the saved trace validates against the trace schema.
+
+### Local verification
+
+```text
+pytest -q
+20 passed, 1 warning in 14.32s
+ruff check ..
+All checks passed!
+```
+
+```json
+{
+  "platform": "Windows",
+  "python": "3.11.9",
+  "chunks": 700,
+  "dimensions": 3072,
+  "graph_edges": 248,
+  "demo_requests": 1,
+  "provider": "offline fake",
+  "peak_mib": 94.98,
+  "budget_mib": 512,
+  "within_budget": true
+}
+```
+
+### Not done and known problems
+
+- The existing Starlette/AnyIO deprecation warning remains.
+- Memory was measured locally for one request with a fake provider. Hosted memory, concurrency and deployment of the expanded assets remain unverified.
+- M2 has not started. No holdout data was accessed.
+
+### Next step
+
+Review the M1 evidence and begin M2 only when requested.

@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class CorpusChunk(BaseModel):
@@ -9,6 +9,18 @@ class CorpusChunk(BaseModel):
     title: str
     text: str
     source_url: str
+
+
+class Checkpoint(BaseModel):
+    model: str
+    fingerprint: str
+    chunk_ids: list[str]
+
+    @model_validator(mode="after")
+    def unique_ids(self) -> "Checkpoint":
+        if len(set(self.chunk_ids)) != len(self.chunk_ids):
+            raise ValueError("Duplicate checkpoint chunk IDs")
+        return self
 
 
 Channel = Literal["vector", "bm25", "graph", "fusion", "rerank"]
