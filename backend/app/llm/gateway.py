@@ -43,8 +43,11 @@ class Store:
             )
             db.execute(
                 "CREATE TABLE IF NOT EXISTS calls "
-                "(id INTEGER PRIMARY KEY, model TEXT NOT NULL, at REAL NOT NULL, tokens INTEGER)"
+                "(id INTEGER PRIMARY KEY, model TEXT NOT NULL, at REAL NOT NULL, "
+                "tokens INTEGER, units INTEGER NOT NULL DEFAULT 1)"
             )
+            if "units" not in {row[1] for row in db.execute("PRAGMA table_info(calls)")}:
+                db.execute("ALTER TABLE calls ADD COLUMN units INTEGER NOT NULL DEFAULT 1")
             db.execute("CREATE INDEX IF NOT EXISTS calls_model_at ON calls(model, at)")
 
     def connect(self) -> sqlite3.Connection:
@@ -63,7 +66,11 @@ class Store:
         with closing(self.connect()) as db, db:
             db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, result.model_dump_json()))
 
-    def reserve(self, spec: ModelConfig, now: float, tokens: int) -> tuple[int | None, float]:
+    def reserve(
+        self, spec: ModelConfig, now: float, tokens: int, units: int = 1
+    ) -> tuple[int | None, float]:
+        if units > spec.rpm or units > spec.rpd:
+            raise QuotaExceeded("Batch exceeds configured request limit")
         if tokens > spec.tpm or (spec.tpd is not None and tokens > spec.tpd):
             raise QuotaExceeded("Request exceeds configured token limit")
         model = f"{spec.provider}:{spec.model}"
@@ -72,19 +79,22 @@ class Store:
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             count, total = db.execute(
-                "SELECT COUNT(*), COALESCE(SUM(tokens), 0) FROM calls WHERE model=? AND at>=?",
+                "SELECT COALESCE(SUM(units), 0), COALESCE(SUM(tokens), 0) "
+                "FROM calls WHERE model=? AND at>=?",
                 (model, day),
             ).fetchone()
-            if count >= spec.rpd or (spec.tpd is not None and total + tokens > spec.tpd):
+            if count + units > spec.rpd or (spec.tpd is not None and total + tokens > spec.tpd):
                 raise QuotaExceeded("Configured daily quota exhausted")
             recent = db.execute(
-                "SELECT at, tokens FROM calls WHERE model=? AND at>? ORDER BY at",
+                "SELECT at, tokens, units FROM calls WHERE model=? AND at>? ORDER BY at",
                 (model, now - 60),
             ).fetchall()
-            if len(recent) >= spec.rpm or sum(row[1] for row in recent) + tokens > spec.tpm:
+            if (sum(row[2] for row in recent) + units > spec.rpm
+                    or sum(row[1] for row in recent) + tokens > spec.tpm):
                 return None, max(0.001, recent[0][0] + 60 - now)
             cursor = db.execute(
-                "INSERT INTO calls(model, at, tokens) VALUES (?, ?, ?)", (model, now, tokens)
+                "INSERT INTO calls(model, at, tokens, units) VALUES (?, ?, ?, ?)",
+                (model, now, tokens, units),
             )
             return cursor.lastrowid, 0
 
@@ -132,6 +142,65 @@ class Gateway:
     ) -> Result:
         return self._run("embedding", "embedding", text, prompt_version, 0, input_tokens, False)
 
+    @staticmethod
+    def _key(spec: ModelConfig, kind: str, version: str, text: str, output: int) -> str:
+        return hashlib.sha256(json.dumps(
+            [spec.provider, spec.model, kind, version, text, output],
+            ensure_ascii=False, separators=(",", ":"),
+        ).encode()).hexdigest()
+
+    def embed_batch(
+        self, texts: list[str], prompt_version: str = "embedding-v1"
+    ) -> list[Result]:
+        """One Gemini batch request, with per-input quota accounting and no retry."""
+        spec = self.config.models["embedding"]
+        if spec.kind != "embedding" or spec.provider != "gemini":
+            raise GatewayError("Batch embeddings require a Gemini embedding role")
+        keys = [self._key(spec, "embedding", prompt_version, text, 0) for text in texts]
+        results = [self.store.get(key) for key in keys]
+        missing = [i for i, result in enumerate(results) if result is None]
+        if not missing:
+            return results
+        key = self.credentials.get("gemini")
+        if not key:
+            raise GatewayError("Gemini credentials are not configured")
+        budget = sum(len(texts[i].encode()) + self.config.settings.token_overhead for i in missing)
+        call_id, delay = self.store.reserve(spec, self.clock(), budget, len(missing))
+        while call_id is None:
+            self.sleep(delay)
+            call_id, delay = self.store.reserve(spec, self.clock(), budget, len(missing))
+        body = {"requests": [
+            {"model": f"models/{spec.model}", "content": {"parts": [{"text": texts[i]}]}}
+            for i in missing
+        ]}
+        try:
+            response = self.client.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{spec.model}:batchEmbedContents",
+                json=body, headers={"x-goog-api-key": key},
+                timeout=self.config.settings.timeout_seconds,
+            )
+        except httpx.TransportError:
+            raise GatewayError("Embedding batch transport failed") from None
+        if not response.is_success:
+            raise GatewayError(f"Embedding batch returned HTTP {response.status_code}")
+        try:
+            data = response.json()
+            vectors = data["embeddings"]
+            if len(vectors) != len(missing):
+                raise ValueError("Batch size mismatch")
+            for i, vector in zip(missing, vectors, strict=True):
+                result = Result(model=spec.model, provider=spec.provider, vector=vector["values"])
+                if not result.vector:
+                    raise ValueError("Empty embedding")
+                results[i] = result
+            for i in missing:
+                self.store.put(keys[i], results[i])
+        except (KeyError, TypeError, ValueError):
+            raise GatewayError("Invalid embedding batch response") from None
+        logger.info("llm embedding batch provider=%s model=%s inputs=%s",
+                    spec.provider, spec.model, len(missing))
+        return results
+
     def _run(
         self, role: str, kind: str, text: str, version: str, output: int,
         input_tokens: int | None, fallback: bool,
@@ -147,10 +216,7 @@ class Gateway:
             if not spec.model:
                 last_error = GatewayError("Model is not configured")
                 continue
-            key = hashlib.sha256(json.dumps(
-                [spec.provider, spec.model, kind, version, text, output],
-                ensure_ascii=False, separators=(",", ":"),
-            ).encode()).hexdigest()
+            key = self._key(spec, kind, version, text, output)
             cached = self.store.get(key)
             if cached is not None:
                 logger.info("llm cache hit provider=%s model=%s", spec.provider, spec.model)

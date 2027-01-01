@@ -120,3 +120,24 @@ def test_daily_quota_spans_midnight(tmp_path):
     store.reserve(spec, midnight - 1, 10)
     with pytest.raises(QuotaExceeded):
         store.reserve(spec, midnight + 1, 10)
+
+
+def test_embedding_batch_is_separate_and_cached(tmp_path):
+    requests = []
+
+    def respond(request):
+        import json
+
+        body = json.loads(request.content)
+        requests.append(body)
+        assert request.url.path.endswith(":batchEmbedContents")
+        assert len(body["requests"]) == 2
+        return httpx.Response(200, json={"embeddings": [{"values": [1, 0]}, {"values": [0, 1]}]})
+
+    gateway = Gateway(config(), tmp_path / "cache.db",
+                      client=httpx.Client(transport=httpx.MockTransport(respond)),
+                      credentials={"gemini": "test"})
+    results = gateway.embed_batch(["first", "second"])
+    assert [result.vector for result in results] == [[1, 0], [0, 1]]
+    assert all(result.cached for result in gateway.embed_batch(["first", "second"]))
+    assert len(requests) == 1

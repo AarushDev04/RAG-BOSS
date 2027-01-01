@@ -75,3 +75,48 @@ The warning is the Starlette/AnyIO deprecation. Four live verification calls suc
 - Rate accounting is local to the shared SQLite file. Other clients using the same provider account are not counted. Token reservations use caller counts or a byte-based estimate plus overhead, then reconcile reported usage.
 - Provider limits and live availability may differ by account. Only the four calls above were verified.
 - The demo RAG and later M1 work have not started.
+
+## M1 demo RAG
+
+**Local exit gate passed.** A live HotpotQA training question produced a full trace with two citations. The vector, BM25, graph, fusion, deterministic reranking, context and generation stages are recorded. Replay and corpus search endpoints are covered by tests.
+
+- Corpus: 240 paragraphs and 240 chunks from the HotpotQA distractor training split. Attribution and CC BY-SA 4.0 terms are in `data/corpus/README.md`.
+- Precomputed 240 vectors of dimension 3,072 through 15 Gemini batch requests, with retries disabled. The manifest records the model and corpus hash.
+- The graph uses title mentions in passages as directed edges. The measured corpus graph has 88 edges.
+- The live end-to-end check used one query embedding and one generation call, with retries and fallback disabled. Generation used `gemini-3.5-flash-lite`.
+
+### Verification
+
+From `backend`, `python -m app.rag.measure_memory` returned
+
+```json
+{
+  "platform": "Windows",
+  "python": "3.11.9",
+  "chunks": 240,
+  "dimensions": 3072,
+  "graph_edges": 88,
+  "demo_requests": 1,
+  "provider": "offline fake",
+  "peak_mib": 79.65,
+  "budget_mib": 512,
+  "within_budget": true
+}
+```
+
+The measurement covers one process loading the real index and handling one demo request with an offline provider stub. It does not measure Render, concurrent requests or live provider overhead.
+
+```text
+pytest -q
+16 passed, 1 warning in 2.44s
+ruff check ..
+All checks passed!
+```
+
+The warning is the existing Starlette/AnyIO deprecation. Dependencies are pinned in `backend/requirements.txt`. NumPy handles vector operations, rank-bm25 supplies lexical ranking, and NetworkX stores the mention graph.
+
+### Remaining
+
+- Render memory and concurrent load are unmeasured. The local result does not establish a hosted peak.
+- The demo and replay endpoints require the corpus and prompt files shipped alongside `backend`. Verify those assets are included in the deployment.
+- No M2 detector work has started.

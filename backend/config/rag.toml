@@ -1,0 +1,9 @@
+candidate_k = 20
+context_k = 5
+graph_seeds = 5
+graph_decay = 0.5
+fusion_constant = 60
+lexical_weight = 0.35
+generation_role = "judge"
+prompt_version = "v1"
+max_output_tokens = 512
